@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.14.0 on win32)" generated="2026-01-29T20:57:01.651979" rpa="false" schemaversion="5">
+<suite id="s1" name="Shoppe" source="C:\shoppe">
+<suite id="s1-s1" name="Tests" source="C:\shoppe\tests">
+<suite id="s1-s1-s1" name="Login" source="C:\shoppe\tests\Login.robot">
+<test id="s1-s1-s1-t1" name="Deve poder logar com usuário cadastrado" line="14">
+<kw name="Start Session" owner="base" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-01-29T20:57:02.777701" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "C:\\shoppe\\results\\browser\\traces\\temp\\5e547b35-e054-43f9-bd6e-e91448b443ff"}</msg>
+<msg time="2026-01-29T20:57:02.779445" level="INFO">Starting GRPC process C:\Users\Famil\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\BrowserBatteries\bin\grpc_server.exe using at 127.0.0.1:54940</msg>
+<msg time="2026-01-29T20:57:04.529179" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"C:\\shoppe\\results\\browser\\traces\\temp\\5e547b35-e054-43f9-bd6e-e91448b443ff"}</msg>
+<arg>browser=chromium</arg>
+<arg>headless=False</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-01-29T20:57:02.775843" elapsed="1.754157"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-01-29T20:57:06.250291" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com/</msg>
+<msg time="2026-01-29T20:57:06.250597" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-01-29T20:57:04.530551" elapsed="1.720472"/>
+</kw>
+<status status="PASS" start="2026-01-29T20:57:02.774738" elapsed="3.477180"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-01-29T20:57:06.259476" level="INFO">${user} = {'name': 'standard_user', 'password': 'secret_sauce'}</msg>
+<var>${user}</var>
+<arg>name=standard_user</arg>
+<arg>password=secret_sauce</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-01-29T20:57:06.258165" elapsed="0.001610"/>
+</kw>
+<kw name="Submit login form" owner="LoginPage">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-01-29T20:57:06.263703" level="INFO">Fills the text 'standard_user' in the given field.</msg>
+<arg>css=input[name=user-name]</arg>
+<arg>${user}[name]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-01-29T20:57:06.262387" elapsed="0.099532"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-01-29T20:57:06.364734" level="INFO">Fills the text 'secret_sauce' in the given field.</msg>
+<arg>css=input[name=password]</arg>
+<arg>${user}[password]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-01-29T20:57:06.363030" elapsed="0.031028"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-01-29T20:57:06.395085" level="INFO">Clicks the element 'css=input[name=login-button]'.</msg>
+<arg>css=input[name=login-button]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-01-29T20:57:06.394354" elapsed="0.152738"/>
+</kw>
+<arg>${user}</arg>
+<status status="PASS" start="2026-01-29T20:57:06.261250" elapsed="0.286192"/>
+</kw>
+<kw name="Notice should be" owner="LoginPage">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-01-29T20:57:06.582726" level="INFO">Waited for Element with selector xpath=//div[@class='app_logo'][contains(.,'Swag Labs')] at state visible</msg>
+<arg>xpath=//div[@class='app_logo'][contains(.,'Swag Labs')]</arg>
+<arg>visible</arg>
+<arg>5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-01-29T20:57:06.562799" elapsed="0.020887"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-01-29T20:57:06.662773" level="INFO">Text: 'Swag Labs'</msg>
+<arg>xpath=//div[@class='app_logo'][contains(.,'Swag Labs')]</arg>
+<arg>equal</arg>
+<arg>${expected_text}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-01-29T20:57:06.584169" elapsed="0.079040"/>
+</kw>
+<arg>Swag Labs</arg>
+<status status="PASS" start="2026-01-29T20:57:06.561932" elapsed="0.101659"/>
+</kw>
+<kw name="Take Screenshot" owner="Browser" type="TEARDOWN">
+<msg time="2026-01-29T20:57:06.781221" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/robotframework-browser-screenshot-1.png" target="_blank"&gt;&lt;img src="browser/screenshot/robotframework-browser-screenshot-1.png" width="800px"/&gt;&lt;/a&gt;</msg>
+<tag>PageContent</tag>
+<doc>Takes a screenshot of the current window or element and saves it to disk.</doc>
+<status status="PASS" start="2026-01-29T20:57:06.664423" elapsed="0.117518"/>
+</kw>
+<msg time="2026-01-29T20:57:06.811208" level="INFO">Switching context to context=4e4bb720-f904-4201-8840-778f811515a3 in CURRENT</msg>
+<msg time="2026-01-29T20:57:06.823451" level="INFO">Successfully changed active context: context=4e4bb720-f904-4201-8840-778f811515a3</msg>
+<msg time="2026-01-29T20:57:06.848584" level="INFO">Successfully closed Context</msg>
+<tag>login</tag>
+<status status="PASS" start="2026-01-29T20:57:02.768335" elapsed="4.014341"/>
+</test>
+<test id="s1-s1-s1-t2" name="Não Deve poder logar com usuário invalido" line="32">
+<kw name="Start Session" owner="base" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-01-29T20:57:06.877956" level="INFO">Switching browser to browser=b7a61427-edaf-4fa6-a772-83695d5c1577</msg>
+<msg time="2026-01-29T20:57:06.880991" level="INFO">Successfully changed active browser: browser=b7a61427-edaf-4fa6-a772-83695d5c1577</msg>
+<msg time="2026-01-29T20:57:06.881712" level="INFO">Reusing existing browser with id: browser=b7a61427-edaf-4fa6-a772-83695d5c1577</msg>
+<arg>browser=chromium</arg>
+<arg>headless=False</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-01-29T20:57:06.876284" elapsed="0.005795"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-01-29T20:57:08.053048" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com/</msg>
+<msg time="2026-01-29T20:57:08.054242" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-01-29T20:57:06.882531" elapsed="1.172329"/>
+</kw>
+<status status="PASS" start="2026-01-29T20:57:06.875225" elapsed="1.180288"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-01-29T20:57:08.062410" level="INFO">${user_2} = {'name': 'standard_users', 'password': 'secret_sauce'}</msg>
+<var>${user_2}</var>
+<arg>name=standard_users</arg>
+<arg>password=secret_sauce</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-01-29T20:57:08.061435" elapsed="0.001195"/>
+</kw>
+<kw name="Submit invalid login form" owner="LoginPage">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-01-29T20:57:08.065374" level="INFO">Fills the text 'standard_users' in the given field.</msg>
+<arg>css=input[name=user-name]</arg>
+<arg>${user_2}[name]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-01-29T20:57:08.064536" elapsed="0.071576"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-01-29T20:57:08.138621" level="INFO">Fills the text 'secret_sauce' in the given field.</msg>
+<arg>css=input[name=password]</arg>
+<arg>${user_2}[password]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-01-29T20:57:08.136412" elapsed="0.027029"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-01-29T20:57:08.165185" level="INFO">Clicks the element 'css=input[name=login-button]'.</msg>
+<arg>css=input[name=login-button]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-01-29T20:57:08.163942" elapsed="0.077592"/>
+</kw>
+<arg>${user_2}</arg>
+<status status="PASS" start="2026-01-29T20:57:08.063261" elapsed="0.178648"/>
+</kw>
+<kw name="Notice two should be" owner="LoginPage">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-01-29T20:57:08.257469" level="INFO">Waited for Element with selector css=h3[data-test=error] at state visible</msg>
+<arg>css=h3[data-test=error]</arg>
+<arg>visible</arg>
+<arg>5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-01-29T20:57:08.248661" elapsed="0.009173"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-01-29T20:57:08.305525" level="INFO">Text: 'Epic sadface: Username and password do not match any user in this service'</msg>
+<arg>css=h3[data-test=error]</arg>
+<arg>equal</arg>
+<arg>${expected_text}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-01-29T20:57:08.258144" elapsed="0.048061"/>
+</kw>
+<arg>Epic sadface: Username and password do not match any user in this service</arg>
+<status status="PASS" start="2026-01-29T20:57:08.247580" elapsed="0.059080"/>
+</kw>
+<kw name="Take Screenshot" owner="Browser" type="TEARDOWN">
+<msg time="2026-01-29T20:57:08.403878" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/robotframework-browser-screenshot-2.png" target="_blank"&gt;&lt;img src="browser/screenshot/robotframework-browser-screenshot-2.png" width="800px"/&gt;&lt;/a&gt;</msg>
+<tag>PageContent</tag>
+<doc>Takes a screenshot of the current window or element and saves it to disk.</doc>
+<status status="PASS" start="2026-01-29T20:57:08.310366" elapsed="0.094124"/>
+</kw>
+<msg time="2026-01-29T20:57:08.434339" level="INFO">Switching context to context=7243b0e9-09a4-4a28-bc4c-7b30593ff293 in CURRENT</msg>
+<msg time="2026-01-29T20:57:08.442684" level="INFO">Successfully changed active context: context=7243b0e9-09a4-4a28-bc4c-7b30593ff293</msg>
+<msg time="2026-01-29T20:57:08.469097" level="INFO">Successfully closed Context</msg>
+<tag>invalido</tag>
+<status status="PASS" start="2026-01-29T20:57:06.856810" elapsed="1.551890"/>
+</test>
+<status status="PASS" start="2026-01-29T20:57:01.795114" elapsed="6.693850"/>
+</suite>
+<status status="PASS" start="2026-01-29T20:57:01.781779" elapsed="6.722217"/>
+</suite>
+<status status="PASS" start="2026-01-29T20:57:01.662562" elapsed="6.856019"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">invalido</stat>
+<stat pass="1" fail="0" skip="0">login</stat>
+</tag>
+<suite>
+<stat name="Shoppe" id="s1" pass="2" fail="0" skip="0">Shoppe</stat>
+<stat name="Tests" id="s1-s1" pass="2" fail="0" skip="0">Shoppe.Tests</stat>
+<stat name="Login" id="s1-s1-s1" pass="2" fail="0" skip="0">Shoppe.Tests.Login</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-01-29T20:57:02.716854" level="ERROR">Error in file 'C:\shoppe\resources\pages\LoginPage.resource' on line 5: Resource file '..\env.robot' does not exist.</msg>
+<msg time="2026-01-29T20:57:02.746982" level="ERROR">Error in file 'C:\shoppe\resources\pages\ProductPage.resource' on line 6: Resource file '..\env.robot' does not exist.</msg>
+<msg time="2026-01-29T20:57:02.754815" level="ERROR">Error in file 'C:\shoppe\resources\pages\CarrinhoPage.resource' on line 5: Resource file '..\env.robot' does not exist.</msg>
+</errors>
+</robot>
